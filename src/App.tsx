@@ -1,10 +1,38 @@
 import { useEffect, useState } from "react";
+import { motion, MotionConfig } from "motion/react";
 import { RevealText } from "@/components/ui/text-reveal-card";
 import { Vortex } from "@/components/ui/vortex";
 import { cn } from "@/lib/utils";
 import { coupons } from "./coupons";
 
 const button = "rounded-full px-8 py-3 font-fancy text-lg italic cursor-pointer active:scale-95 transition";
+
+// YOUR LETTER AND SONG: edit them here
+const LETTER = "I hope we get to spend many many more Christmases together my lover, in love, care, fights, or what may come. Merry Christmas Professor Obed ❤️";
+const SONG = "https://www.youtube.com/embed/32lDOC3LSW8?autoplay=1&playsinline=1"; // LOML by Savy Henry
+
+function HeartBurst() {
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+      {Array.from({ length: 36 }, (_, i) => (
+        <motion.span
+          key={i}
+          className="absolute top-1/2 left-1/2 text-3xl"
+          initial={{ x: 0, y: 0, opacity: 1, scale: 0.4 }}
+          animate={{
+            x: Math.cos(i * 2.4) * (60 + (i % 6) * 35),
+            y: Math.sin(i * 2.4) * (80 + (i % 7) * 45),
+            opacity: 0,
+            scale: 1.3,
+          }}
+          transition={{ duration: 1.6, ease: "easeOut" }}
+        >
+          {["❤️", "💖", "💕", "💗"][i % 4]}
+        </motion.span>
+      ))}
+    </div>
+  );
+}
 
 function load(): Record<string, number> {
   try {
@@ -55,6 +83,8 @@ export default function App() {
   const [used, setUsed] = useState(load);
   const [picked, setPicked] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [burst, setBurst] = useState(0);
+  const [letter, setLetter] = useState(false);
 
   // lets the phone's back button return to the front page
   useEffect(() => {
@@ -73,6 +103,7 @@ export default function App() {
     const next = { ...used, [title]: Math.max(0, (used[title] ?? 0) + by) };
     setUsed(next);
     setCopied(false);
+    if (by > 0) setBurst(Date.now());
     try {
       localStorage.setItem("coupons", JSON.stringify(next));
     } catch {}
@@ -80,6 +111,9 @@ export default function App() {
 
   return (
     <main className="min-h-svh bg-gradient-to-b from-pink-100 to-rose-200 px-4 py-6 text-center text-red-950">
+      <MotionConfig reducedMotion="user">
+        {burst > 0 && <HeartBurst key={burst} />}
+      </MotionConfig>
       <div className="mx-auto max-w-3xl">
         <a href="#" className="block text-left font-fancy italic underline">← Back</a>
         <h1 className="mt-3 font-fancy text-4xl font-extrabold italic text-red-700">
@@ -88,6 +122,13 @@ export default function App() {
         <p className="mb-6 font-script text-2xl">
           <RevealText delay={0.8} text="Pick a mystery ticket..." />
         </p>
+
+        <iframe
+          className="mx-auto mb-5 aspect-video w-full max-w-sm rounded-2xl"
+          src={SONG}
+          title="LOML by Savy Henry"
+          allow="autoplay; encrypted-media"
+        />
 
         <div className="grid grid-flow-row-dense grid-cols-2 gap-3 md:grid-cols-3">
           {coupons.map(({ emoji, title, unlimited }, i) => {
@@ -148,6 +189,21 @@ export default function App() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mx-auto mt-10 max-w-md">
+          {letter ? (
+            <div className="rounded-2xl bg-white p-6 shadow-lg">
+              <p className="font-script text-2xl font-bold">
+                <RevealText text={LETTER} />
+              </p>
+              <button className="mt-3 cursor-pointer underline" onClick={() => setLetter(false)}>Close</button>
+            </div>
+          ) : (
+            <button className={cn(button, "bg-red-700 text-white shadow-lg")} onClick={() => setLetter(true)}>
+              A letter for you 💌
+            </button>
+          )}
         </div>
 
         <p className="mx-auto mt-10 max-w-md font-script text-2xl">
