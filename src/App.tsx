@@ -7,9 +7,8 @@ import { coupons } from "./coupons";
 
 const button = "rounded-full px-8 py-3 font-fancy text-lg italic cursor-pointer active:scale-95 transition";
 
-// YOUR LETTER AND SONG: edit them here
+// YOUR LETTER: edit it here
 const LETTER = "I hope we get to spend many many more Christmases together my lover, in love, care, fights, or what may come. Merry Christmas Professor Obed ❤️";
-const SONG = "https://www.youtube.com/embed/32lDOC3LSW8?autoplay=1&playsinline=1"; // LOML by Savy Henry
 
 function HeartBurst() {
   return (
@@ -122,13 +121,6 @@ export default function App() {
         <p className="mb-6 font-script text-2xl">
           <RevealText delay={0.8} text="Pick a mystery ticket..." />
         </p>
-
-        <iframe
-          className="mx-auto mb-5 aspect-video w-full max-w-sm rounded-2xl"
-          src={SONG}
-          title="LOML by Savy Henry"
-          allow="autoplay; encrypted-media"
-        />
 
         <div className="grid grid-flow-row-dense grid-cols-2 gap-3 md:grid-cols-3">
           {coupons.map(({ emoji, title, unlimited }, i) => {
