@@ -1,18 +1,17 @@
 // EDIT YOUR TICKETS HERE.
-// Add: copy a line. Replace: change the words. Remove: delete the line.
-// unlimited: true  -> he can use it again and again
-// src: "photo.jpg" -> optional picture (put the file in a folder called public)
-export type Coupon = { title: string; unlimited?: boolean; src?: string };
+// Add: copy a line. Replace: change the words or emoji. Remove: delete the line.
+// Give every ticket a different title. unlimited: true means he can use it again and again.
+export type Coupon = { emoji: string; title: string; unlimited?: boolean };
 
 export const coupons: Coupon[] = [
-  { title: "Free kisses", unlimited: true },
-  { title: "Movie night" },
-  { title: "Fine, you win this argument" },
-  { title: "Free hugs", unlimited: true },
-  { title: "Back massage", unlimited: true },
-  { title: "Museum date" },
-  { title: "Romantic dinner" },
-  { title: "Evening walk" },
-  { title: "Take a picture (we hardly take any)" },
-  { title: "You pick, no complaints" },
+  { emoji: "💋", title: "Free kisses", unlimited: true },
+  { emoji: "🍿", title: "Movie night" },
+  { emoji: "🏳️", title: "Fine, you win this argument" },
+  { emoji: "🤗", title: "Free hugs", unlimited: true },
+  { emoji: "💆🏾‍♂️", title: "Back massage", unlimited: true },
+  { emoji: "🖼️", title: "Museum date" },
+  { emoji: "🍝", title: "Romantic dinner" },
+  { emoji: "🌙", title: "Evening walk" },
+  { emoji: "📸", title: "Take a picture (we hardly take any)" },
+  { emoji: "👑", title: "You pick, no complaints" },
 ];
