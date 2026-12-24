@@ -165,6 +165,7 @@ export default function App() {
                           <button className="cursor-pointer underline" onClick={() => navigator.clipboard.writeText(`I'm redeeming my coupon: ${title} ${emoji}`).then(() => setCopied(true), () => {})}>
                             {copied ? "Copied ✓" : "Copy"}
                           </button>
+                          <a className="font-bold underline" href={`https://wa.me/?text=${encodeURIComponent(`I'm redeeming my coupon: ${title} ${emoji}`)}`} target="_blank" rel="noreferrer">WhatsApp her 💬</a>
                           <button className="cursor-pointer underline" onClick={() => change(title, -1)}>Undo</button>
                         </span>
                       </>
