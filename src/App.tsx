@@ -37,7 +37,7 @@ function Opening({ onDone }: { onDone: () => void }) {
         ) : (
           <>
             <p className="font-fancy text-3xl italic">
-              <RevealText delay={2} text="Kiss me? 💋" />
+              <RevealText delay={2} text="Kiss? 💋" />
             </p>
             <div className="flex gap-4">
               <button className={cn(button, "bg-pink-500 text-white")} onClick={() => setSaid("yes")}>Yes</button>
