@@ -14,4 +14,5 @@ export const coupons: Coupon[] = [
   { emoji: "🌙", title: "Evening walk" },
   { emoji: "📸", title: "Take a picture (we hardly take any)" },
   { emoji: "👑", title: "You pick, no complaints" },
+  { emoji: "✨", title: "Customize? Pay the customization fee 💋", unlimited: true },
 ];
